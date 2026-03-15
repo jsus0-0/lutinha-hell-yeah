@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1a1a24;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background-color: #000;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    /* Scale container to fit screen if needed, but keep 16:9 inner ratio */
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* Keep pixel art crisp if we use it later */
+    image-rendering: pixelated; 
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    align-items: flex-start;
+}
+
+.player-ui {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px 30px;
+    border-radius: 8px;
+    border: 2px solid #555;
+    text-align: left;
+}
+
+.player-ui.right {
+    text-align: right;
+}
+
+.player-ui h2 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: #ffd700;
+}
+
+.player-ui .damage {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 2px 2px 4px #000;
+}
+
+#timer {
+    font-size: 2rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid #555;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.menu-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#character-select-screen h1 {
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 50px;
+    letter-spacing: 5px;
+}
+
+.selectors {
+    display: flex;
+    gap: 100px;
+    margin-bottom: 50px;
+}
+
+.selector {
+    text-align: center;
+    background: #2c3e50;
+    padding: 30px;
+    border-radius: 10px;
+    border: 4px solid #555;
+    width: 300px;
+}
+
+.selector.p1 { border-color: #e74c3c; }
+.selector.p2 { border-color: #3498db; }
+
+.selector h2 { margin-bottom: 20px; color: #ccc; }
+.char-name { font-size: 2rem; font-weight: bold; color: #ffd700; }
+
+.blink {
+    animation: blinker 1s linear infinite;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+#winner-text {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
